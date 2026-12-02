@@ -3,7 +3,7 @@
 **Unifying Geometry and Motion for Dynamic Garment Reconstruction**
 
 Haoran Wei, Wencheng Han, Zhongying Qiu, Jianfei Yang, Jianbing Shen
-University of Macau
+SKL-IOTSC, University of Macau
 
 DressFlow takes multi-view videos of dynamic loose garments as input and jointly recovers detailed garment surfaces and dense 3D motion.
 
