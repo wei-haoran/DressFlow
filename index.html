@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DressFlow: Unifying Geometry and Motion for Dynamic Garment Reconstruction</title>
+<meta name="description" content="DressFlow jointly recovers detailed garment surfaces and dense 3D motion from multi-view videos. Demo video, interactive method comparison and result figures.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0d'/%3E%3Crect x='14.5' y='5' width='3' height='22' fill='%23f03a17'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="nav__brand" href="#top">DressFlow</a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#compare">Comparison</a></li>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#dataset">Dataset</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ul>
+</nav>
+
+<!-- ================================================================== HERO -->
+<header class="hero" id="top">
+  <video class="hero__video" id="heroVideo" muted loop playsinline preload="none" data-auto
+         poster="assets/img/hero_poster.jpg" data-src-wide="assets/video/hero_1080.mp4" data-src-narrow="assets/video/hero_720.mp4"
+         aria-label="Looping excerpt of the demo video: reconstructed dancers in a dark studio, their garments traced by coloured motion trails."></video>
+  <div class="hero__scrim"></div>
+
+  <div class="hero__body">
+    <div>
+      <p class="hero__line">Detailed garment surfaces and dense 3D motion, jointly recovered from multi-view videos.</p>
+      <h1 class="wordmark">DressFlow</h1>
+    </div>
+    <div class="hero__info">
+      <p class="hero__title">Unifying Geometry and Motion for Dynamic Garment Reconstruction</p>
+      <p class="hero__authors">Haoran&nbsp;Wei, Wencheng&nbsp;Han, Zhongying&nbsp;Qiu, Jianfei&nbsp;Yang, Jianbing&nbsp;Shen<br><span class="hero__affil">University of Macau</span></p>
+      <div class="btns">
+        <a class="btn btn--solid" href="#demo">Demo</a>
+        <a class="btn" href="#compare">Comparison</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================================================================== DEMO -->
+<section class="sec sec--stage" id="demo" data-nav>
+  <div class="wrap">
+    <div class="head">
+      <h2>Demo</h2>
+      <p>Surfaces and dense 3D motion recovered by DressFlow from real multi-view videos of DNA-Rendering and MVHumanNet. The last shot shows all 16 sequences together. No sound.</p>
+    </div>
+    <div class="film reveal">
+      <video id="filmVideo" controls playsinline preload="none" poster="assets/img/film_poster.jpg" aria-label="DressFlow demo video, 75.5 seconds, no sound">
+        <source src="assets/video/film_1080.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== COMPARISON -->
+<section class="sec sec--stage sec--tight" id="compare" data-nav>
+  <div class="wrap">
+    <div class="head">
+      <h2>Interactive comparison</h2>
+      <p>TrackerSplat, SeqAvatar, GauSTAR and DressFlow on 7 real clips and 3 BEDLAM2 test sequences (with ground truth), same frames and same camera. Drag the line: geometry on its left, geometry with the tracked points on its right.</p>
+    </div>
+    <div class="cmp reveal" id="cmp" aria-label="Interactive method comparison">
+      <noscript><p class="cmp__msg" style="position:static">The comparison needs JavaScript. The video above and the figures below work without it.</p></noscript>
+    </div>
+    <p class="note">All panels follow the same 500 start points, each method with its own correspondences; a start point has the same colour in every panel. A&nbsp;|&nbsp;B puts two methods in one panel. With the viewer focused: <kbd>Space</kbd> plays or pauses, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> step one frame.</p>
+  </div>
+</section>
+
+<!-- The one change of ground: the black stage (video, 3D renders) fades to paper (text, paper figures). Keep it empty. -->
+<div class="fade" id="fade" aria-hidden="true"></div>
+
+<!-- ================================================================== ABSTRACT
+     EDIT HERE: the paragraph below is the paper's abstract, word for word.
+     To change it, replace the text inside <p class="abstract"> ... </p>.
+     The image is the paper's teaser figure (assets/img/fig_teaser.jpg).
+     ========================================================================= -->
+<section class="sec paper" id="abstract" data-nav>
+  <div class="wrap">
+    <div class="head" style="align-items:start">
+      <h2>Abstract</h2>
+      <p class="abstract reveal">Real-world garment motion data is essential for dynamics modeling, physical parameter estimation, and surface tracking evaluation, yet existing capture datasets mainly provide per-frame textures without accurate geometry and dense cross-frame motion annotations. Jointly recovering detailed geometry and temporally coherent 3D motion remains challenging, as complex deformations and changing visibility hinder surface reconstruction and obscure material correspondence. We present DressFlow, which views geometry and motion as two descriptions of the same deforming surface. It jointly recovers both from multi-view videos by alternating surface reconstruction and motion estimation under transport-consistency constraints. To support this process, our detail- and identity-augmented temporal representation, DIA-SLAT, combines latent geometry priors, observation-driven detail features, and surface material coordinates. Within this representation, historical geometry is propagated along the estimated motion and updated by current observations, while material identity is carried over to the surface re-decoded each frame to maintain a long-range identity reference. Identity-guided 2D&ndash;3D co-refinement, in turn, uses observation-based identity predictions to filter 2D correspondences and this reference to constrain 3D motion. Extensive evaluations demonstrate SOTA performance in geometry reconstruction and motion estimation. Using DressFlow, we are building a large real-world garment geometry&ndash;motion dataset with detailed surfaces and dense cross-frame motion annotations at about 3&nbsp;min/frame for garment dynamics modeling.</p>
+    </div>
+    <figure class="plate reveal">
+      <img src="assets/img/fig_teaser.jpg" width="2400" height="1100" loading="lazy" alt="Ten reconstructed people in loose garments on a round stage, each garment traced by thin coloured motion trails.">
+      <figcaption>DressFlow takes multi-view videos of dynamic loose garments as input and jointly recovers detailed surfaces and dense 3D motion. It treats geometry and motion as two descriptions of one deforming surface: motion carries surface detail and material identity across frames, and identity in turn constrains motion.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== METHOD
+     EDIT HERE: the paragraph is taken from the paper's method overview; the figure is the paper's
+     overview figure (assets/img/fig_method.jpg) with the paper's caption.
+     To change them, replace the text inside the <p> and the <figcaption>, or swap the image file.
+     ========================================================================= -->
+<section class="sec paper" id="method" data-nav>
+  <div class="wrap">
+    <div class="head" style="align-items:start">
+      <h2>Method</h2>
+      <p class="body reveal">We view geometry and motion as two descriptions of the same deforming surface, coupled through transport consistency: motion should map cloth points onto the next surface while preserving their material identity. To support this coupling, we adopt DIA-SLAT, a detail- and identity-augmented temporal representation whose per-frame state carries both geometry and material identity. Geometry-identity co-propagation transports historical features along the estimated motion, then updates them from current observations to correct the shape and recover new details. In identity-guided 2D&ndash;3D co-refinement, observation-based identity predictions filter 2D correspondences and a long-range identity reference constrains 3D motion. These coupled updates proceed frame by frame through alternating sequential optimization.</p>
+    </div>
+    <figure class="fig fig--method reveal">
+      <a href="assets/img/fig_method.jpg" target="_blank" rel="noopener"><img src="assets/img/fig_method.jpg" width="2800" height="1561" loading="lazy" alt="Pipeline diagram. Frame t: SLAT and detail features are decoded into a reconstructed mesh; a motion network predicts dense 3D motion; features are sampled along the motion into frame t+1. A 2D tracker, an observation-based identity predictor and a long-range identity reference guide the motion."></a>
+      <figcaption><b>Overview of DressFlow.</b> We formulate tracked dynamic garment reconstruction as a sequential state estimation problem. The pipeline has three core components: (1) the DIA-SLAT representation, which extracts high-fidelity explicit meshes with auxiliary detail feature injection; (2) geometry-identity co-propagation, which updates geometry from observations and inherits identity along the motion; and (3) identity-guided 2D-3D co-refinement, which uses identity to test and constrain the motion estimated from 2D tracking and multi-view geometry. These components are tightly integrated in an alternating sequential optimization framework.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================== MORE RESULTS -->
+<section class="sec paper" id="results" data-nav>
+  <div class="wrap">
+    <div class="head">
+      <h2>More results</h2>
+      <p>Real data have no ground truth for correspondence, so it is first made visible on real sequences. The quantitative results that follow are measured on 12 BEDLAM2 test sequences, re-rendered as 48-view videos at 6 fps; in the paper&rsquo;s comparison on this test set, DressFlow has the best value in every column: Chamfer distance, F-score, normal angle error, end-point error and chain error.</p>
+    </div>
+
+    <div class="res">
+      <div class="reveal">
+        <h3>Correspondence on real data</h3>
+        <p>At frame 50 a 3D checkerboard is defined, and each method colours every later surface point by where its own correspondence maps it at frame 50. If correspondence holds, the pattern moves with the cloth. On three loose garments, the bands of DressFlow stay in order on most of the cloth.</p>
+        <p>On the printed skirt of 0007_04, landmarks on the print are carried from frame 50. During the deepest part of the bow, SeqAvatar&rsquo;s points are 7&ndash;9&nbsp;cm from their landmarks (median), DressFlow&rsquo;s about 2&nbsp;cm.</p>
+      </div>
+      <div class="figs">
+        <figure class="fig reveal">
+          <a href="assets/img/fig_checkerboard.jpg" target="_blank" rel="noopener"><img src="assets/img/fig_checkerboard.jpg" width="2293" height="1404" loading="lazy" alt="Grid of renders for three sequences at frames 50, 66, 81, 89 and 96. Rows: photograph, Ours, SeqAvatar, GauSTAR. Each surface is painted with rainbow checkerboard bands; grey marks points without correspondence."></a>
+          <figcaption><b>Transported checkerboard.</b> Columns: frames 50, 66, 81, 89 and 96. From the top: photograph, Ours (material coordinates), SeqAvatar (fixed Gaussian indices), GauSTAR (chained output motion). Grey: no correspondence.</figcaption>
+        </figure>
+        <figure class="fig reveal" style="max-width:560px">
+          <a href="assets/img/fig_landmarks.jpg" target="_blank" rel="noopener"><img src="assets/img/fig_landmarks.jpg" width="1339" height="867" loading="lazy" alt="Close view of a printed skirt with ring landmarks. Blue square markers (DressFlow) sit next to their rings; orange triangle markers (SeqAvatar) lie several centimetres away."></a>
+          <figcaption><b>Landmarks on a printed skirt.</b> Sequence 0007_04 at frame 74. Rings: landmarks triangulated at this frame. Markers: where DressFlow and SeqAvatar carry each landmark from frame 50. Scale bar: 5&nbsp;cm.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="res">
+      <div class="reveal">
+        <h3>Long-range error</h3>
+        <p>On loose garments, the chain error of DressFlow is 37.1&nbsp;mm, and its long-range error, read through its material coordinates, is 31.1&nbsp;mm, against 65.3&nbsp;mm for SeqAvatar. The material coordinates give the lowest error at every step.</p>
+        <p class="dim">All methods start from the same ground-truth loose-garment points at frame 0. The error is a single median over all points and time steps across sequences, including occluded steps. DressFlow and SeqAvatar use estimated SMPL-X.</p>
+      </div>
+      <figure class="fig reveal" style="max-width:640px">
+        <a href="assets/img/fig_longrange_error.png" target="_blank" rel="noopener"><img src="assets/img/fig_longrange_error.png" width="1339" height="1240" loading="lazy" alt="Line chart of median error in millimetres over 48 steps from frame 0 at 6 fps for nine methods. The DressFlow line stays lowest, between about 10 and 42 mm; SeqAvatar is second, between about 25 and 82 mm."></a>
+        <figcaption><b>Long-range error over time.</b> Median error of loose-garment points at each step (pooled sequences, log scale), each method with its own correspondence. DressFlow: material coordinates; SMPL-X skinning: estimated SMPL-X.</figcaption>
+      </figure>
+    </div>
+
+    <div class="res">
+      <div class="reveal">
+        <h3>Geometry on real sequences</h3>
+        <p>Reconstructions of Dynamic 3DGS, SeqAvatar, GauSTAR, TrackerSplat and DressFlow on 10 real sequences, from the same input camera at the same frame, in normal shading.</p>
+        <p class="dim">Open the figure for full resolution.</p>
+      </div>
+      <figure class="fig reveal" style="max-width:640px">
+        <a href="assets/img/fig_geometry.jpg" target="_blank" rel="noopener"><img src="assets/img/fig_geometry.jpg" width="2127" height="2544" loading="lazy" alt="Ten rows of reconstructions, one real sequence per row. Columns: photograph, Dynamic 3DGS, SeqAvatar, GauSTAR, TrackerSplat, Ours, each with enlarged garment details."></a>
+        <figcaption><b>Reconstruction comparison on real data.</b> One sequence per row; boxed garment regions are enlarged to the right of each method. GT Image is the photograph of that camera.</figcaption>
+      </figure>
+    </div>
+
+    <div class="res">
+      <div class="reveal">
+        <h3>Accuracy of the released motion</h3>
+        <p>After one step of the released motion, 93% of the surface points land within 5&nbsp;cm of where the cloth really went. SeqAvatar reaches 88%.</p>
+      </div>
+      <figure class="fig reveal" style="max-width:640px">
+        <a href="assets/img/fig_released_motion.png" target="_blank" rel="noopener"><img src="assets/img/fig_released_motion.png" width="1334" height="978" loading="lazy" alt="Two point clouds of a person seen from the front, DressFlow and SeqAvatar. Garment points are blue when within 5 cm and red when not; the DressFlow figure has a small red patch at the hem, the SeqAvatar figure a large red area on the torso."></a>
+        <figcaption><b>Released motion within 5&nbsp;cm.</b> One example frame step of one BEDLAM2 test sequence, picked where the difference is easy to see. A garment point is blue when the released motion lands it within 5&nbsp;cm of where the cloth really went, and red when it does not.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== DATASET -->
+<section class="sec paper" id="dataset" data-nav>
+  <div class="wrap">
+    <div class="head" style="align-items:start">
+      <h2>Dataset</h2>
+      <div class="reveal">
+        <p class="lede">Using DressFlow, we are building a garment geometry&ndash;motion dataset from DNA-Rendering and MVHumanNet. Per-frame meshes and dense 3D motion are completed and manually checked for 600+ clips of about 50 frames each. The dataset continues to grow. It will be made public once its release has been approved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== CITE -->
+<section class="sec paper" id="cite" data-nav>
+  <div class="wrap">
+    <h2>Citation</h2>
+    <div class="cite">
+      <button class="btn" id="copyBib" type="button">Copy</button>
+<pre id="bib">@misc{dressflow,
+  title  = {DressFlow: Unifying Geometry and Motion for Dynamic Garment Reconstruction},
+  author = {Haoran Wei and Wencheng Han and Zhongying Qiu and Jianfei Yang and Jianbing Shen}
+}</pre>
+    </div>
+    <footer class="colophon">Fonts: Archivo and IBM Plex Mono (SIL Open Font License), served from this page. No tracking, no third-party requests.</footer>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/compare/index.js" defer></script>
+<script src="assets/js/viewer.js" defer></script>
+</body>
+</html>
